@@ -1,15 +1,14 @@
 import React from 'react';
 import { useFragment, useQuery } from '@apollo/client/react';
 import { BASE_ITEM_FRAGMENT, ITEMS_QUERY } from './queries';
-import { useItemRef, ItemRefProvider } from './ItemsContext';
 
-const ItemUsingContextRef: React.FC = () => {
-  const ref = useItemRef();
-
+const Item: React.FC<{ id: string }> = ({ id }) => {
   const { data } = useFragment({
     fragment: BASE_ITEM_FRAGMENT,
-    fragmentName: 'BaseItemFields',
-    from: ref,
+    from: {
+      __typename: 'BaseItem',
+      id,
+    },
   });
 
   return (
@@ -38,12 +37,7 @@ export const ItemsWithUseFragment: React.FC = () => {
       </p>
       <ul>
         {data?.items.map((item) => (
-          <ItemRefProvider
-            key={item.id}
-            refValue={{ id: item.id, __typename: item.__typename }}
-          >
-            <ItemUsingContextRef />
-          </ItemRefProvider>
+          <Item key={item.id} id={item.id}></Item>
         ))}
       </ul>
     </div>

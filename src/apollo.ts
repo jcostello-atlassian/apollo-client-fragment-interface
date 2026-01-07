@@ -11,7 +11,17 @@ const cache = new InMemoryCache({
         items: {
           keyArgs: false,
         },
+        item: {
+          keyArgs: ['id'],
+          read(_existing, { args, toReference }) {
+            if (!args?.id) return undefined;
+            return toReference({ __typename: 'BaseItem', id: args.id });
+          },
+        },
       },
+    },
+    BaseItem: {
+      keyFields: (object) => `BaseItem:${object.id}`,
     },
   },
 });
